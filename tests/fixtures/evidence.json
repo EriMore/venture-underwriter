@@ -1,0 +1,15 @@
+[
+  {
+    "evidence_id": "EV-1",
+    "claim_id": "CLM-1",
+    "source": "System export",
+    "direction": "supports",
+    "directness": "direct",
+    "independence": "company_controlled",
+    "reliability": "moderate",
+    "applicability": "current_case",
+    "observed_at": "2026-08-01",
+    "expires_at": "2026-11-01",
+    "limitations": ["Company-controlled export"]
+  }
+]

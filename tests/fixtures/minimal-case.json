@@ -1,0 +1,70 @@
+{
+  "contract_version": "1.0.0",
+  "case_id": "example-startup",
+  "created_at": "2026-08-10T12:00:00Z",
+  "updated_at": "2026-08-10T12:00:00Z",
+  "as_of_date": "2026-08-10",
+  "decision": {
+    "perspectives": ["founder_pursuit"],
+    "question": "Should the founder run the next validation experiment?",
+    "target_funds": [],
+    "time_horizons_months": {"next_decision": 3},
+    "constraints": ["No external contact without approval"]
+  },
+  "company": {
+    "name": "Example Startup",
+    "stage": "thesis",
+    "sectors": ["enterprise software"],
+    "geographies": ["Nigeria"],
+    "summary": "A test case.",
+    "legal_name": null,
+    "incorporated": null,
+    "founded_date": null,
+    "founders": [{"name": "Founder", "role": "CEO", "commitment": "planned"}]
+  },
+  "maturity": {
+    "evidence_stage": "thesis",
+    "readiness_level": "R2",
+    "readiness_rationale": ["Fixture"]
+  },
+  "canonical_sources": [{
+    "source_id": "SRC-CANON",
+    "title": "Example Canon",
+    "source_type": "canon",
+    "path_or_url": "canon.md",
+    "authority": "governing",
+    "captured_at": "2026-08-10T12:00:00Z",
+    "effective_date": "2026-08-10",
+    "supersedes": [],
+    "immutable": true,
+    "hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "confidentiality": "confidential"
+  }],
+  "claims": [
+    {"claim_id": "CLM-PROBLEM", "text": "The user experiences a recurring problem.", "domain": "problem", "claim_type": "hypothesis", "epistemic_status": "untested", "materiality": 5, "source_ids": ["SRC-CANON"], "evidence_for": [], "evidence_against": [], "depends_on": [], "jurisdictions": ["Nigeria"], "valid_as_of": "2026-08-10", "source_confidence": "moderate", "independently_verified": false, "falsification_test": "Interview users", "notes": ""},
+    {"claim_id": "CLM-CUSTOMER", "text": "A defined customer owns the problem.", "domain": "customer", "claim_type": "hypothesis", "epistemic_status": "founder_assertion", "materiality": 5, "source_ids": ["SRC-CANON"], "evidence_for": [], "evidence_against": [], "depends_on": ["CLM-PROBLEM"], "jurisdictions": ["Nigeria"], "valid_as_of": "2026-08-10", "source_confidence": "low", "independently_verified": false, "falsification_test": "Observe workflow", "notes": ""},
+    {"claim_id": "CLM-PRODUCT", "text": "The product mechanism can solve the problem.", "domain": "product", "claim_type": "causal", "epistemic_status": "untested", "materiality": 5, "source_ids": ["SRC-CANON"], "evidence_for": [], "evidence_against": [], "depends_on": ["CLM-PROBLEM"], "jurisdictions": [], "valid_as_of": "2026-08-10", "source_confidence": "moderate", "independently_verified": false, "falsification_test": "Prototype test", "notes": ""},
+    {"claim_id": "CLM-FOUNDER", "text": "The founder can run discovery.", "domain": "founder", "claim_type": "interpretation", "epistemic_status": "partially_supported", "materiality": 4, "source_ids": ["SRC-CANON"], "evidence_for": [], "evidence_against": [], "depends_on": [], "jurisdictions": [], "valid_as_of": "2026-08-10", "source_confidence": "moderate", "independently_verified": false, "falsification_test": null, "notes": ""},
+    {"claim_id": "CLM-MARKET", "text": "The initial market is reachable.", "domain": "market", "claim_type": "hypothesis", "epistemic_status": "untested", "materiality": 4, "source_ids": ["SRC-CANON"], "evidence_for": [], "evidence_against": [], "depends_on": ["CLM-CUSTOMER"], "jurisdictions": ["Nigeria"], "valid_as_of": "2026-08-10", "source_confidence": "low", "independently_verified": false, "falsification_test": "Bottom-up account map", "notes": ""},
+    {"claim_id": "CLM-ECON", "text": "A plausible revenue mechanism exists.", "domain": "business_model", "claim_type": "hypothesis", "epistemic_status": "untested", "materiality": 4, "source_ids": ["SRC-CANON"], "evidence_for": [], "evidence_against": [], "depends_on": ["CLM-CUSTOMER"], "jurisdictions": [], "valid_as_of": "2026-08-10", "source_confidence": "low", "independently_verified": false, "falsification_test": "Buyer interviews", "notes": ""}
+  ],
+  "evidence": [],
+  "contradictions": [],
+  "known_unknowns": [{"unknown_id": "UNK-BUYER", "question": "Who owns the budget?", "domain": "customer", "materiality": 5, "status": "researchable", "next_action": "Interview budget owners", "decision_blocked": true}],
+  "decisions": [],
+  "artifacts_requested": [],
+  "research_questions": [{"research_id": "RES-BUYER", "question": "Which budget pays?", "materiality": 5, "preferred_sources": ["primary interviews"], "recency_days": 180, "jurisdictions": ["Nigeria"], "stop_condition": "Three consistent primary accounts", "claim_ids": ["CLM-CUSTOMER"]}],
+  "interview": {
+    "status": "in_progress",
+    "interviewees": [{"interviewee_id": "INT-FOUNDER", "name": "Founder", "role": "founder"}],
+    "answers": [{"answer_id": "ANS-001", "question_id": "Q-PROBLEM", "interviewee_id": "INT-FOUNDER", "asked_at": "2026-08-10T12:00:00Z", "raw_answer": "I observed the workflow.", "epistemic_basis": "observed", "claim_ids": ["CLM-PROBLEM"]}],
+    "question_queue": [
+      {"question_id": "Q-PROBLEM", "question": "What did you observe?", "domain": "problem", "status": "answered", "materiality": 5, "uncertainty": 5, "decision_relevance": 5, "information_gain": 5, "answer_availability": 5, "burden": 1, "applies_from_stage": "thesis", "reason": "Test problem evidence"},
+      {"question_id": "Q-BUYER", "question": "Who owns the budget?", "domain": "customer", "status": "queued", "materiality": 5, "uncertainty": 5, "decision_relevance": 5, "information_gain": 5, "answer_availability": 4, "burden": 2, "applies_from_stage": "problem_discovery", "reason": "Test payment path"},
+      {"question_id": "Q-STOP", "question": "What would make you stop?", "domain": "decision", "status": "queued", "materiality": 5, "uncertainty": 4, "decision_relevance": 5, "information_gain": 4, "answer_availability": 5, "burden": 1, "applies_from_stage": "thesis", "reason": "Elicit kill gate"}
+    ],
+    "last_saved_at": "2026-08-10T12:00:00Z"
+  },
+  "permissions": {"external_research": false, "customer_contact": false, "reference_contact": false, "private_system_access": false, "sensitive_data_allowed": false, "notes": "Fixture"},
+  "provenance": {"compiler": "compile-startup-case", "compiler_version": "0.1.0", "schema_id": "urn:erimore:startup-case:1.0.0", "raw_sources_preserved": true, "change_log": [{"changed_at": "2026-08-10T12:00:00Z", "actor": "fixture", "summary": "Created fixture"}]}
+}

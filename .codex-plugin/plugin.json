@@ -1,0 +1,26 @@
+{
+  "name": "venture-underwriter",
+  "version": "0.1.0",
+  "description": "Research and underwrite startup viability, venture scalability, fundability, timing, competitive position, valuation, and return potential.",
+  "author": {
+    "name": "EriMore",
+    "url": "https://github.com/EriMore"
+  },
+  "homepage": "https://github.com/EriMore/venture-underwriter",
+  "repository": "https://github.com/EriMore/venture-underwriter",
+  "keywords": ["venture-capital", "startups", "underwriting", "valuation", "due-diligence"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Venture Underwriter",
+    "shortDescription": "Run evidence-traceable venture underwriting.",
+    "longDescription": "Runs independent contextual research and stage-, sector-, fund-, security-, and timing-aware startup underwriting with deterministic financial tools, fund-response simulations, falsification plans, and auditable verdicts.",
+    "developerName": "EriMore",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read", "Write", "Research"],
+    "defaultPrompt": [
+      "Underwrite this startup case independently.",
+      "Test whether this idea is worth pursuing.",
+      "Simulate likely investor objections with evidence."
+    ]
+  }
+}
