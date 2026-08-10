@@ -1,0 +1,370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:erimore:startup-case:1.0.0",
+  "title": "EriMore Startup Case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "case_id",
+    "created_at",
+    "updated_at",
+    "as_of_date",
+    "decision",
+    "company",
+    "maturity",
+    "canonical_sources",
+    "claims",
+    "evidence",
+    "contradictions",
+    "known_unknowns",
+    "decisions",
+    "interview",
+    "permissions",
+    "provenance"
+  ],
+  "properties": {
+    "contract_version": {"const": "1.0.0"},
+    "case_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "as_of_date": {"type": "string", "format": "date"},
+    "decision": {"$ref": "#/$defs/decision"},
+    "company": {"$ref": "#/$defs/company"},
+    "maturity": {"$ref": "#/$defs/maturity"},
+    "canonical_sources": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/source"}
+    },
+    "claims": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/claim"}
+    },
+    "evidence": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/evidence"}
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/contradiction"}
+    },
+    "known_unknowns": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/unknown"}
+    },
+    "decisions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/decision_record"}
+    },
+    "artifacts_requested": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/artifact_request"},
+      "default": []
+    },
+    "research_questions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/research_question"},
+      "default": []
+    },
+    "interview": {"$ref": "#/$defs/interview"},
+    "permissions": {"$ref": "#/$defs/permissions"},
+    "provenance": {"$ref": "#/$defs/provenance"}
+  },
+  "$defs": {
+    "non_empty": {"type": "string", "minLength": 1},
+    "identifier": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._:-]{0,127}$"},
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["perspectives", "question", "time_horizons_months"],
+      "properties": {
+        "perspectives": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["founder_pursuit", "venture_investment", "target_fund_fit", "financing_preparation", "case_build_only"]
+          }
+        },
+        "question": {"$ref": "#/$defs/non_empty"},
+        "target_funds": {"type": "array", "items": {"type": "string"}, "default": []},
+        "time_horizons_months": {
+          "type": "object",
+          "additionalProperties": {"type": "integer", "minimum": 1, "maximum": 240}
+        },
+        "constraints": {"type": "array", "items": {"type": "string"}, "default": []}
+      }
+    },
+    "company": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "stage", "sectors", "geographies", "summary"],
+      "properties": {
+        "name": {"$ref": "#/$defs/non_empty"},
+        "stage": {
+          "enum": ["thesis", "problem_discovery", "solution_exploration", "product_validation", "commercial_validation", "growth", "unknown"]
+        },
+        "sectors": {"type": "array", "items": {"type": "string"}, "default": []},
+        "geographies": {"type": "array", "items": {"type": "string"}, "default": []},
+        "summary": {"type": "string"},
+        "legal_name": {"type": ["string", "null"]},
+        "incorporated": {"type": ["boolean", "null"]},
+        "founded_date": {"type": ["string", "null"], "format": "date"},
+        "founders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "role"],
+            "properties": {
+              "name": {"$ref": "#/$defs/non_empty"},
+              "role": {"type": "string"},
+              "commitment": {"enum": ["full_time", "part_time", "planned", "unknown"]}
+            }
+          },
+          "default": []
+        }
+      }
+    },
+    "maturity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_stage", "readiness_level", "readiness_rationale"],
+      "properties": {
+        "evidence_stage": {
+          "enum": ["thesis", "problem_discovery", "solution_exploration", "product_validation", "commercial_validation", "growth"]
+        },
+        "readiness_level": {"enum": ["R0", "R1", "R2", "R3", "R4", "R5"]},
+        "readiness_rationale": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "title", "source_type", "path_or_url", "authority", "captured_at", "immutable", "hash"],
+      "properties": {
+        "source_id": {"$ref": "#/$defs/identifier"},
+        "title": {"$ref": "#/$defs/non_empty"},
+        "source_type": {"enum": ["canon", "addendum", "pitch", "memo", "interview", "dataset", "contract", "code", "external", "other"]},
+        "path_or_url": {"$ref": "#/$defs/non_empty"},
+        "authority": {"enum": ["governing", "approved", "informational", "historical", "external", "unknown"]},
+        "captured_at": {"type": "string", "format": "date-time"},
+        "effective_date": {"type": ["string", "null"], "format": "date"},
+        "supersedes": {"type": "array", "items": {"$ref": "#/$defs/identifier"}, "default": []},
+        "immutable": {"type": "boolean"},
+        "hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+        "confidentiality": {"enum": ["public", "internal", "confidential", "restricted", "unknown"]}
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim_id", "text", "domain", "claim_type", "epistemic_status", "materiality", "source_ids", "evidence_for", "evidence_against", "independently_verified"],
+      "properties": {
+        "claim_id": {"$ref": "#/$defs/identifier"},
+        "text": {"$ref": "#/$defs/non_empty"},
+        "domain": {
+          "enum": ["decision", "problem", "customer", "product", "technology", "science", "market", "competition", "timing", "business_model", "economics", "finance", "founder", "team", "legal", "regulatory", "ip", "security", "governance", "fundraising", "other"]
+        },
+        "claim_type": {"enum": ["fact", "observation", "causal", "interpretation", "hypothesis", "forecast", "aspiration", "preference", "constraint"]},
+        "epistemic_status": {"enum": ["documented", "founder_assertion", "third_party_assertion", "supported", "partially_supported", "independently_verified", "untested", "contradicted", "unknown", "not_yet_applicable"]},
+        "materiality": {"type": "integer", "minimum": 1, "maximum": 5},
+        "source_ids": {"type": "array", "items": {"$ref": "#/$defs/identifier"}},
+        "evidence_for": {"type": "array", "items": {"$ref": "#/$defs/identifier"}},
+        "evidence_against": {"type": "array", "items": {"$ref": "#/$defs/identifier"}},
+        "depends_on": {"type": "array", "items": {"$ref": "#/$defs/identifier"}, "default": []},
+        "jurisdictions": {"type": "array", "items": {"type": "string"}, "default": []},
+        "valid_as_of": {"type": ["string", "null"], "format": "date"},
+        "source_confidence": {"enum": ["low", "moderate", "high", "not_stated"]},
+        "independently_verified": {"type": "boolean"},
+        "falsification_test": {"type": ["string", "null"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_id", "title", "kind", "source_id", "directness", "independence", "reliability", "applicability", "captured_at"],
+      "properties": {
+        "evidence_id": {"$ref": "#/$defs/identifier"},
+        "title": {"$ref": "#/$defs/non_empty"},
+        "kind": {"enum": ["raw_data", "analysis", "document", "interview_answer", "experiment", "customer_behavior", "contract", "financial_record", "technical_test", "scientific_result", "external_source", "other"]},
+        "source_id": {"$ref": "#/$defs/identifier"},
+        "directness": {"enum": ["direct", "proximate", "indirect", "unknown"]},
+        "independence": {"enum": ["independent", "partially_independent", "company_controlled", "unknown"]},
+        "reliability": {"enum": ["high", "moderate", "low", "unknown"]},
+        "applicability": {"enum": ["current_case", "adjacent", "historical", "uncertain"]},
+        "captured_at": {"type": "string", "format": "date-time"},
+        "observed_at": {"type": ["string", "null"], "format": "date"},
+        "expires_at": {"type": ["string", "null"], "format": "date"},
+        "summary": {"type": "string"},
+        "limitations": {"type": "array", "items": {"type": "string"}, "default": []}
+      }
+    },
+    "contradiction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contradiction_id", "claim_ids", "description", "status"],
+      "properties": {
+        "contradiction_id": {"$ref": "#/$defs/identifier"},
+        "claim_ids": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/identifier"}},
+        "description": {"$ref": "#/$defs/non_empty"},
+        "status": {"enum": ["open", "explained", "resolved", "accepted_uncertainty"]},
+        "resolution": {"type": ["string", "null"]}
+      }
+    },
+    "unknown": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unknown_id", "question", "domain", "materiality", "status", "next_action"],
+      "properties": {
+        "unknown_id": {"$ref": "#/$defs/identifier"},
+        "question": {"$ref": "#/$defs/non_empty"},
+        "domain": {"type": "string"},
+        "materiality": {"integer": 1, "minimum": 1, "maximum": 5},
+        "status": {"enum": ["unknown", "researchable", "experiment_required", "artifact_required", "not_yet_applicable", "unresolvable_now"]},
+        "next_action": {"type": "string"},
+        "decision_blocked": {"type": "boolean", "default": false}
+      }
+    },
+    "decision_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision_id", "date", "decision", "status", "authority"],
+      "properties": {
+        "decision_id": {"$ref": "#/$defs/identifier"},
+        "date": {"type": "string", "format": "date"},
+        "decision": {"$ref": "#/$defs/non_empty"},
+        "status": {"enum": ["proposed", "approved", "rejected", "superseded", "revisit"]},
+        "authority": {"type": "string"},
+        "rationale": {"type": "string"},
+        "supersedes": {"type": "array", "items": {"$ref": "#/$defs/identifier"}, "default": []}
+      }
+    },
+    "artifact_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["request_id", "artifact", "reason", "status"],
+      "properties": {
+        "request_id": {"$ref": "#/$defs/identifier"},
+        "artifact": {"$ref": "#/$defs/non_empty"},
+        "reason": {"type": "string"},
+        "status": {"enum": ["requested", "received", "unavailable", "not_yet_applicable", "declined"]},
+        "claim_ids": {"type": "array", "items": {"$ref": "#/$defs/identifier"}, "default": []}
+      }
+    },
+    "research_question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["research_id", "question", "materiality", "preferred_sources", "recency_days", "stop_condition"],
+      "properties": {
+        "research_id": {"$ref": "#/$defs/identifier"},
+        "question": {"$ref": "#/$defs/non_empty"},
+        "materiality": {"integer": 1, "minimum": 1, "maximum": 5},
+        "preferred_sources": {"type": "array", "items": {"type": "string"}},
+        "recency_days": {"type": ["integer", "null"], "minimum": 1},
+        "jurisdictions": {"type": "array", "items": {"type": "string"}, "default": []},
+        "stop_condition": {"type": "string"},
+        "claim_ids": {"type": "array", "items": {"$ref": "#/$defs/identifier"}, "default": []}
+      }
+    },
+    "interview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "interviewees", "answers", "question_queue", "last_saved_at"],
+      "properties": {
+        "status": {"enum": ["not_started", "in_progress", "paused", "saturated", "closed"]},
+        "interviewees": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["interviewee_id", "name", "role"],
+            "properties": {
+              "interviewee_id": {"$ref": "#/$defs/identifier"},
+              "name": {"type": "string"},
+              "role": {"type": "string"}
+            }
+          }
+        },
+        "answers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["answer_id", "question_id", "interviewee_id", "asked_at", "raw_answer", "epistemic_basis"],
+            "properties": {
+              "answer_id": {"$ref": "#/$defs/identifier"},
+              "question_id": {"$ref": "#/$defs/identifier"},
+              "interviewee_id": {"$ref": "#/$defs/identifier"},
+              "asked_at": {"type": "string", "format": "date-time"},
+              "raw_answer": {"type": "string"},
+              "epistemic_basis": {"enum": ["knows", "believes", "observed", "was_told", "calculated", "prefers", "unknown", "not_applicable"]},
+              "claim_ids": {"type": "array", "items": {"$ref": "#/$defs/identifier"}, "default": []}
+            }
+          }
+        },
+        "question_queue": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["question_id", "question", "domain", "status", "materiality", "uncertainty", "decision_relevance", "information_gain", "answer_availability", "burden"],
+            "properties": {
+              "question_id": {"$ref": "#/$defs/identifier"},
+              "question": {"$ref": "#/$defs/non_empty"},
+              "domain": {"type": "string"},
+              "status": {"enum": ["queued", "asked", "answered", "deferred", "not_applicable"]},
+              "materiality": {"type": "number", "minimum": 0, "maximum": 5},
+              "uncertainty": {"type": "number", "minimum": 0, "maximum": 5},
+              "decision_relevance": {"type": "number", "minimum": 0, "maximum": 5},
+              "information_gain": {"type": "number", "minimum": 0, "maximum": 5},
+              "answer_availability": {"type": "number", "minimum": 0, "maximum": 5},
+              "burden": {"type": "number", "exclusiveMinimum": 0, "maximum": 5},
+              "applies_from_stage": {"type": "string"},
+              "reason": {"type": "string"}
+            }
+          }
+        },
+        "last_saved_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["external_research", "customer_contact", "reference_contact", "private_system_access", "sensitive_data_allowed"],
+      "properties": {
+        "external_research": {"type": "boolean"},
+        "customer_contact": {"type": "boolean"},
+        "reference_contact": {"type": "boolean"},
+        "private_system_access": {"type": "boolean"},
+        "sensitive_data_allowed": {"type": "boolean"},
+        "notes": {"type": "string"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["compiler", "compiler_version", "schema_id", "raw_sources_preserved", "change_log"],
+      "properties": {
+        "compiler": {"const": "compile-startup-case"},
+        "compiler_version": {"type": "string"},
+        "schema_id": {"const": "urn:erimore:startup-case:1.0.0"},
+        "raw_sources_preserved": {"type": "boolean"},
+        "change_log": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["changed_at", "actor", "summary"],
+            "properties": {
+              "changed_at": {"type": "string", "format": "date-time"},
+              "actor": {"type": "string"},
+              "summary": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

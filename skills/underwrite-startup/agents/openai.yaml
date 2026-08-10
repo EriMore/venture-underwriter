@@ -1,0 +1,4 @@
+interface:
+  display_name: "Underwrite Startup"
+  short_description: "Research and underwrite a startup rigorously"
+  default_prompt: "Use $underwrite-startup to research and underwrite this startup case."

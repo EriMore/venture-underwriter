@@ -1,0 +1,8 @@
+{
+  "exit_equity_value": 30000000,
+  "common_ownership": 0.7,
+  "preferred_classes": [
+    {"name": "Seed", "invested": 3000000, "ownership": 0.15, "preference_multiple": 1, "seniority": 1},
+    {"name": "Series A", "invested": 8000000, "ownership": 0.15, "preference_multiple": 1, "seniority": 2}
+  ]
+}

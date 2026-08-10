@@ -1,0 +1,13 @@
+{
+  "gates": [
+    {"gate_id": "integrity", "required": true, "status": "pass"},
+    {"gate_id": "data-rights", "required": true, "status": "conditional_pass"}
+  ],
+  "dimensions": [
+    {"dimension_id": "team", "score": 4.0, "confidence": 0.7, "weight": 1.5},
+    {"dimension_id": "problem", "score": 4.5, "confidence": 0.8, "weight": 1.5},
+    {"dimension_id": "product", "score": 3.5, "confidence": 0.5, "weight": 1.25},
+    {"dimension_id": "market", "score": 4.0, "confidence": 0.6, "weight": 1.0},
+    {"dimension_id": "economics", "score": 3.0, "confidence": 0.4, "weight": 1.0}
+  ]
+}

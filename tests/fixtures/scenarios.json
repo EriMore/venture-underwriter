@@ -1,0 +1,10 @@
+{
+  "initial_investment": 2000000,
+  "initial_ownership": 0.12,
+  "fund_size": 250000000,
+  "scenarios": [
+    {"name": "failure", "probability": 0.55, "years": 3, "security_proceeds": 0, "follow_on_investment": 0},
+    {"name": "base", "probability": 0.3, "years": 7, "exit_equity_value": 300000000, "dilution_factor": 0.55, "follow_on_investment": 1000000},
+    {"name": "outlier", "probability": 0.15, "years": 9, "exit_equity_value": 3000000000, "dilution_factor": 0.45, "follow_on_investment": 3000000}
+  ]
+}
